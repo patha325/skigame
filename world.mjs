@@ -243,7 +243,7 @@ export class MountainView{
   }
   makeRider(){
     const rig=createRider();this.rider=rig.root;this.pose=rig.pose;this.human=rig.human;this.gear=rig.equipment;
-    this.torso=rig.torso;this.head=rig.head;this.arms=rig.arms;this.feet=rig.feet;
+    this.torso=rig.torso;this.head=rig.head;this.arms=rig.arms;this.feet=rig.feet;this.poles=rig.poles;
     this.rider.scale.setScalar(1.08);this.scene.add(this.rider);this.setGear('ski');
   }
 
@@ -256,6 +256,7 @@ export class MountainView{
   }
   setGear(mode){
     this.mode=mode;buildEquipment(this.gear,mode);this.human.rotation.y=mode==='snowboard'?Math.PI/2:0;
+    for(const pole of this.poles)pole.visible=mode==='ski';
   }
 
   setWorldMood(mood){

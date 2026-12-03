@@ -64,13 +64,24 @@ export function createRider(){
     part(roundedBox(.035,.25,.04,.015),strap,s*.29,-.17,.023,head);
     part(roundedBox(.065,.025,.045,.009),rubber,s*.285,-.28,.027,head);
   }
-  const arms=[],feet=[];
+  const arms=[],feet=[],poles=[];
+  const poleMetal=matte(0x5b4b55),poleGrip=matte(0x39303a),poleAccent=matte(0xc56956);
   for(const s of [-1,1]){
     const arm=new THREE.Group();arm.position.set(s*.37,.69,0);torso.add(arm);
     part(new THREE.CapsuleGeometry(.122,.30,7,14),olive,0,-.20,.015,arm);
     part(new THREE.CapsuleGeometry(.127,.08,6,14),cream,0,-.055,0,arm);
     part(new THREE.CylinderGeometry(.116,.116,.095,14),cream,0,-.425,.014,arm);
     part(new THREE.SphereGeometry(.133,16,12).scale(1,1.08,.9),rubber,0,-.51,.04,arm);arms.push(arm);
+    // Anchor each pole to its glove so it trails the arm through turns and tricks.
+    const pole=new THREE.Group();pole.name='ski-pole';pole.position.set(0,-.51,.036);
+    const shaft=new THREE.Vector3(s*.23,-.92,-.61);
+    const length=shaft.length();
+    pole.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),shaft.normalize());
+    arm.add(pole);poles.push(pole);
+    part(new THREE.CylinderGeometry(.013,.010,length,8),poleMetal,0,-length/2,0,pole);
+    part(new THREE.CylinderGeometry(.027,.024,.15,10),poleGrip,0,.022,0,pole);
+    part(new THREE.CylinderGeometry(.015,.014,.105,8),poleAccent,0,-.115,0,pole);
+    part(new THREE.CylinderGeometry(.055,.058,.018,10),poleGrip,0,-length+.068,0,pole);
     const leg=new THREE.Group();leg.position.set(s*.18,0,0);human.add(leg);
     part(new THREE.CapsuleGeometry(.139,.36,7,14),pants,0,.57,0,leg);
     part(new THREE.CylinderGeometry(.136,.124,.23,16),boot,0,.31,.015,leg);
@@ -78,7 +89,7 @@ export function createRider(){
     for(const y of [.17,.23])part(roundedBox(.27,.029,.021,.009),white,0,y,.246,leg);
     part(roundedBox(.27,.052,.43,.02),rubber,0,.033,.075,leg);feet.push(leg);
   }
-  return {root,pose,human,equipment,torso,head,arms,feet};
+  return {root,pose,human,equipment,torso,head,arms,feet,poles};
 }
 export function buildEquipment(group,mode){
   group.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});group.clear();

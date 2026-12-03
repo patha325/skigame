@@ -27,3 +27,16 @@ test('the rider and equipment remain finite when switching skis and snowboard re
     rig.root.traverse(o=>{if(o.geometry)assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));});
   }
 });
+
+test('ski poles attach to both hands and trail behind the rider',()=>{
+  const rig=createRider();rig.root.updateMatrixWorld(true);
+  assert.equal(rig.poles.length,2);
+  for(const [i,pole] of rig.poles.entries()){
+    assert.equal(pole.parent,rig.arms[i]);
+    assert.ok(pole.children.length>=4,'Pole has a shaft, grip, accent and basket');
+    const trailing=new THREE.Vector3(0,-1,0).applyQuaternion(pole.quaternion);
+    assert.ok(trailing.y<-.7&&trailing.z<-.4);
+    assert.equal(Math.sign(trailing.x),i===0?-1:1);
+    pole.traverse(mesh=>{if(mesh.geometry)assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));});
+  }
+});
