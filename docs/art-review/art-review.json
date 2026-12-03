@@ -1,6 +1,6 @@
 {
-  "renderedUTC": "2026-11-27T11:47:15.412Z",
-  "sourceSHA": "c3c5acda509da34c5770fd7ce5a34ea14ce83cac",
+  "renderedUTC": "2026-12-03T12:43:05.922Z",
+  "sourceSHA": "c70bc1f4b0778b32ba5962c9a5522926eb56cdcf",
   "baselineSHA": "a66e4ec4031bd589c0d00ef8c80baacb509c2824",
   "viewport": {
     "width": 2048,
@@ -17,15 +17,15 @@
         "style": "sunset-helmet-0.3",
         "mood": "alpenglow",
         "cameraDistance": 4.5,
-        "riderScreenHeight": 0.7120289247999241,
+        "riderScreenHeight": 0.7788107370034303,
         "trees": {
           "near": 1376,
           "middle": 7200,
           "far": 30000
         },
         "hdr": true,
-        "triangles": 2549606,
-        "drawCalls": 143
+        "triangles": 2550182,
+        "drawCalls": 159
       }
     },
     {
@@ -34,15 +34,15 @@
         "style": "sunset-helmet-0.3",
         "mood": "day",
         "cameraDistance": 4.5,
-        "riderScreenHeight": 0.7147754326815683,
+        "riderScreenHeight": 0.7839166879408299,
         "trees": {
           "near": 1376,
           "middle": 7200,
           "far": 30000
         },
         "hdr": true,
-        "triangles": 2549606,
-        "drawCalls": 143
+        "triangles": 2550182,
+        "drawCalls": 159
       }
     }
   ],
